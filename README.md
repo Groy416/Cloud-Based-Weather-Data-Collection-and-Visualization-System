@@ -5,6 +5,7 @@ Production-ready Python/Flask backend service that fetches, validates, caches, a
 ## Features 
 - **Live Weather & 5-Day Forecast**: `/api/weather?city=London` returns standardized current conditions (temperature, humidity, wind speed, condition, icon) alongside daily summaries and 3-hour forecast intervals for charts.
 - **City Search & Strict Input Validation**: `/api/cities/search?q=Lon` resolves ambiguous city queries; `validate_city` rejects invalid characters and oversized inputs before hitting upstream APIs.
+- **Historical Dataset & Analysis Endpoints**: `/api/dataset/` APIs query historical Italian weather dataset records, aggregated metrics, and monthly/yearly trends for graphical visualization.
 - **Shared Redis Cache & Per-IP Rate Limiting**: Multi-worker Gunicorn instances share a Redis cache (`CACHE_TYPE=redis`) and per-IP rate limiter (`30/min` default), with thread-safe in-memory fallback for local dev.
 - **AWS SSM Secret Management**: Supports loading `OPENWEATHER_API_KEY` directly from AWS Systems Manager Parameter Store (`AWS_SSM_PARAM_NAME`) so keys never live on disk in plaintext.
 - **Structured JSON Logging & Health Checks**: Single-line JSON logs (`duration_ms`, `city`, `status`, `remote_addr`) for CloudWatch Logs, plus `/health` and `/api/health` probes.
