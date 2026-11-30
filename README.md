@@ -1,8 +1,8 @@
-# Cloud-Based Weather Data Collection & Visualization — Backend API
+# Cloud-Based Weather Data Collection & Visualization — Backend API 
 
 Production-ready Python/Flask backend service that fetches, validates, caches, and serves live weather and 5-day forecast data from OpenWeatherMap for frontend visualization (Group 2), built for Ubuntu (VirtualBox) development and Amazon EC2 production hosting behind Nginx + Gunicorn + Redis.
 
-## Features
+## Features 
 - **Live Weather & 5-Day Forecast**: `/api/weather?city=London` returns standardized current conditions (temperature, humidity, wind speed, condition, icon) alongside daily summaries and 3-hour forecast intervals for charts.
 - **City Search & Strict Input Validation**: `/api/cities/search?q=Lon` resolves ambiguous city queries; `validate_city` rejects invalid characters and oversized inputs before hitting upstream APIs.
 - **Shared Redis Cache & Per-IP Rate Limiting**: Multi-worker Gunicorn instances share a Redis cache (`CACHE_TYPE=redis`) and per-IP rate limiter (`30/min` default), with thread-safe in-memory fallback for local dev.
