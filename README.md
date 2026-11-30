@@ -13,6 +13,7 @@ Production-ready Python/Flask backend service that fetches, validates, caches, a
 
 ## Quickstart (Local Ubuntu / Dev)
 ```bash
+#Bash
 # 1. Setup on Ubuntu (pass --prod on EC2 to also install Redis, Nginx, Certbot)
 ./scripts/setup_ubuntu.sh
 
